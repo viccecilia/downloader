@@ -1,0 +1,59 @@
+name: Fill missing catalogue categories
+on:
+  push:
+    paths:
+      - 'collect_round3.py'
+      - '.github/workflows/collect-round3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: photo-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore previous 104 candidate products
+        uses: actions/download-artifact@v4
+        with:
+          name: PHOTO_CANDIDATES_RESUMED
+          run-id: 48908871549
+          github-token: ${{ github.token }}
+          path: review
+      - name: Install dependencies and check
+        run: |
+          python -m pip install Pillow pyarrow huggingface_hub
+          python -m py_compile collect.py collect_snapshot.py collect_round3.py
+          python - <<'PY'
+          import collect_round3 as r
+          for name,expect in [('洗濯洗剤',4),('トイレットペーパー',5),('食器用洗剤',7),('歯ブラシ',5),('シャンプー',None)]:
+              assert r.classify({'product_name':name,'brands':'Test','quantity':'1個'},'products')==expect, name
+          assert r.classify({'product_name':'即席ラーメン'},'food')==0
+          assert r.classify({'product_name':'カレーせんべい'},'food') is None
+          print('Classification checks passed')
+          PY
+      - name: Download missing category candidates
+        run: python -u collect_round3.py
+      - name: Record summary
+        if: always()
+        run: |
+          if test -f review/summary.json; then
+            cat review/summary.json
+            printf '### Candidate images, pending review\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+            cat review/summary.json >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PHOTO_CANDIDATES_ROUND3
+          path: review/
+          retention-days: 7
+          if-no-files-found: warn
