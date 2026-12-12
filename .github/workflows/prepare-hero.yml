@@ -1,0 +1,28 @@
+name: Prepare homepage Hero
+on:
+  push:
+    paths:
+      - 'hero_asset.py'
+      - '.github/workflows/prepare-hero.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Download and verify actual licensed photo
+        run: python hero_asset.py --prepare hero-preview
+      - name: Include isolated website patch
+        run: cp hero_asset.py hero-preview/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HIBI_HERO_WEBSITE_PREVIEW
+          path: hero-preview/
+          retention-days: 7
