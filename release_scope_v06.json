@@ -1,0 +1,89 @@
+{
+  "version": "v0.6",
+  "retained_categories": [
+    "食品",
+    "飲料",
+    "お菓子",
+    "調味料",
+    "衛生・ケア",
+    "美容・ヘアケア"
+  ],
+  "removed_categories": [
+    "洗濯・洗剤",
+    "生活雑貨"
+  ],
+  "strict_quota": false,
+  "source_artifact": {
+    "run_id": 48918057453,
+    "artifact_id": 16591204863
+  },
+  "hero_artifact": {
+    "run_id": 48911453219,
+    "artifact_id": 16587508970
+  },
+  "keep_original_verified_products": true,
+  "review_gate": "Only publish independently matched name, brand, exact sale unit, JAN/source, genuine local photo, licensing and sourced reference price. No unverified placeholders, invented inventory, or false sale status.",
+  "front_photo_shortlist_indices": {
+    "食品": [
+      29,
+      33,
+      43,
+      46,
+      115,
+      116,
+      117,
+      118,
+      123,
+      22
+    ],
+    "飲料": [
+      5,
+      6,
+      7,
+      9,
+      10,
+      19,
+      28,
+      30,
+      35,
+      41
+    ],
+    "お菓子": [
+      23,
+      31,
+      32,
+      36,
+      44,
+      45,
+      47,
+      49,
+      50,
+      52,
+      60
+    ],
+    "調味料": [
+      25,
+      38,
+      40,
+      57,
+      59,
+      64,
+      65,
+      102,
+      103,
+      114
+    ],
+    "衛生・ケア": [
+      81
+    ],
+    "美容・ヘアケア": [
+      66,
+      68,
+      76,
+      78,
+      82
+    ]
+  },
+  "publication_status": "HOLD: review incomplete; Sakura deployment access not configured",
+  "notes": "Candidate indices refer to zero-based array positions in candidates.json from the third-round artifact. Front photo screening is preliminary, not a publication approval."
+}
